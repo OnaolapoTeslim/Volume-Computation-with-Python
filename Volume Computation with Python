@@ -1,0 +1,26 @@
+def volume_cylinder(radius, height):
+    return   3.14159 * height * (radius)**2
+
+def volume_hemisphere (radius):
+    return 3.14159 * (2/3) * (radius ** 3)
+
+
+def volume_test_tube_internal(radius, height, thickness):
+    volume_cylinder_internal = volume_cylinder(radius-thickness, height)
+    volume_hemisphere_internal = volume_hemisphere(radius-thickness)
+    return  volume_cylinder_internal + volume_hemisphere_internal
+
+
+def volume_test_tube_external(radius, height):
+    volume_cylinder_external = volume_cylinder(radius, height)
+    volume_hemisphere_external = volume_hemisphere (radius)
+    return  volume_cylinder_external + volume_hemisphere_external
+
+def volume_test_tube_glass(radius, height, thickness): 
+    volume_outer = volume_test_tube_external(radius, height)
+    volume_internal = volume_test_tube_internal(radius, height, thickness)
+    return volume_outer - volume_internal 
+
+def number_of_test_tubes(volume_liquid, radius, height, thickness):
+    test_tube_volume =  volume_test_tube_internal(radius, height, thickness)
+    return (volume_liquid // test_tube_volume) + 1
